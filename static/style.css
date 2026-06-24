@@ -1,0 +1,41 @@
+h4
+{
+    text-align: center;
+    font-family: avenir;
+}
+h1
+{
+   text-align: center;
+
+    font-family: avenir;
+}
+body
+{
+    background-image: url('../static/image.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.container
+{
+    background-color: #4d5154;
+    padding:40px;
+    margin:30px;
+    margin-top: 70px;
+    border-radius: 30px;
+    border:solid #4f5050 5px;
+    color: white;
+}
+input[type=submit]
+{
+    color:black;
+    background-color: tan;
+}
+a
+{
+    text-align: center;
+}
+input[type=button]
+{
+    background-color:tan;
+    color: black;
+}

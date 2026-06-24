@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Login Page</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='user style.css')}}">
+
+    <style>
+        span
+        {
+           color:red;
+        }
+    </style>
+</head>
+<body>
+<form action="{{ url_for('user_login') }}" method="post">
+<div class="row">
+    <div class="col-sm-5"></div>
+        <div class="col-sm-4">
+           <div class="container">
+    <h4>Login to</h4>
+    <h1>User Page</h1>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>Email ID : <span>*</span></label>
+            <input type="email" placeholder="Enter Your Email ID " class="form-control" name="eemail" required>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>Password : <span>*</span></label>
+             <input type="password" placeholder="Enter Your Password " class="form-control" name="epassword" required>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <input type="submit" name="ssubmit" value="Login" class="btn btn form-control" >
+        </div>
+    </div>
+      <br>
+       <div class="row">
+       <div  class="col-sm-12" >
+           <input type="button" value="Cancel" class="btn btn form-control ">
+       </div>
+       </div>
+       <br>
+       <div class="row">
+       <div  class="col-sm-12" >
+          <center>Don't have an Account?<a href="{{ url_for('user_register') }}">Registration </a></center>
+       </div>
+       </div>
+           </div>
+        </div>
+</div>
+            <div class="col-sm-3"></div>
+</form>
+</body>
+</html>

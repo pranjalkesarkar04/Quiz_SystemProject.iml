@@ -1,0 +1,44 @@
+{% extends "user_header_footer.html" %}
+{% block body %}
+
+<form action="{{ url_for('choose_subject') }}" method="post">
+<div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-5">
+        <div class="container A">
+            <div class="row">
+                <div class="col-sm-2"></div>
+                <div class="col-sm-7">
+                     <h2>Choose Subject</h2>
+                </div>
+                <div class="col-sm-2"></div>
+            </div>
+
+            <br>
+         <div class="row">
+             <div class="col-sm-12">
+                 <label>Subject Name <span>*</span></label>
+                     <select name="ssubject" class="form-control" required style="font-weight:bold">
+
+<option value="">Select Subject</option>
+
+{% for sub in subjects %}
+<option value="{{sub[0]}}">{{sub[0]}}</option>
+{% endfor %}
+
+</select>
+             </div>
+         </div>
+         <br>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <input type="submit" name="ssubmit" value="Submit" class="btn btn form-control">
+                </div>
+            </div>
+     </div>
+    </div>
+    <div class="col-sm-4"></div>
+</div>
+</form>
+{% endblock %}

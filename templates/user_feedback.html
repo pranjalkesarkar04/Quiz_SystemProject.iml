@@ -1,0 +1,61 @@
+{% extends "user_header_footer.html" %}
+{% block body %}
+<style>
+        span
+        {
+           color:red;
+        }
+    </style>
+<form action="{{ url_for('user_feedback') }}" method="post">
+  <div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-5">
+      <div class="container A">
+        <div class="row">
+          <div class="col-sm-3"></div>
+          <div class="col-sm-6">
+            <h2>Feedback</h2>
+          </div>
+          <div class="col-sm-3"></div>
+        </div>
+        <br>
+      <div class="row">
+        <div class="col-sm-12">
+          <label>Student Name <span>*</span></label>
+          <input type="text" placeholder="Enter Student Name" onkeypress="javascript:return isString(event)" class="form-control" name="sstudent" required>
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-sm-12">
+          <label>Subject Name <span>*</span></label>
+          <input type="text" placeholder="Enter Subject Name" onkeypress="javascript:return isString(event)" class="form-control" name="ssubject" required>
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-sm-12">
+          <label>Rating <span>*</span></label>
+           <input type="text" placeholder="Enter Rating" class="form-control" name="srating" required>
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-sm-12">
+          <label>Comment <span>*</span></label>
+          <input type="text" placeholder="Enter Comment" class="form-control" name="scomment" required>
+        </div>
+      </div>
+        <br>
+        <div class="row">
+          <div class="col-sm-12">
+            <input type="submit" value="Submit" class="btn btn form-control" name="ssubmit">
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-4"></div>
+  </div>
+  <br>
+</div>
+</form>
+{% endblock %}

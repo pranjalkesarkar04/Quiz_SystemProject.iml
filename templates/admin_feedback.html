@@ -1,0 +1,43 @@
+{% extends "admin_header.html" %}
+{% block body %}
+
+<div class="container A">
+  <div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+       <h2>Feedback</h2>
+    </div>
+    <div class="col-sm-3"></div>
+  </div>
+   <br>
+    <table class="table">
+  <thead>
+    <tr style="background:#3b2f1c">
+      <th scope="col">Sr.no</th>
+      <th scope="col">Student name</th>
+      <th scope="col">Subject name</th>
+      <th scope="col">Rating </th>
+      <th scope="col">Comment</th>
+      <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in value %}
+    <tr>
+        <th scope="row" style="color: black">{{ row[0] }}</th>
+       <td>{{ row[1] }}</td>
+       <td>{{ row[2] }}</td>
+       <td>{{ row[3] }}</td>
+       <td>{{ row[4] }}</td>
+
+        <form action="{{ url_for('delete_feedback') }}" method="post">
+        <input type="hidden" name="id" value="{{ row[0] }}">
+       <td><input type="submit" name="" value="Delete" class="btn btn form-control"></td>
+        </form>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% endblock %}

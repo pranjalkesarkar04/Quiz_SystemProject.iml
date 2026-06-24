@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Subject</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='header.css')}}">
+    <script src="{{ url_for('static',filename='validation.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    span
+    {
+        color:red;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+  <div class="container-fluid">
+    <div class="logo">
+           <img src="static/quizz.png" alt="website">
+           </div>
+    <a class="navbar-brand" href="#"  style="color: white;font-family:Britannic Bold;font-weight:bold;color:navajowhite;font-size: 28px">Online Quiz System</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('subject') }}" >Subject</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link" href="{{url_for('question')}}">Question</a>
+        </li>
+         <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu">
+             <li><a class="dropdown-item" href="{{ url_for('admin_result') }}">Result List</a></li>
+             <li><a class="dropdown-item" href="{{ url_for('admin_subject_list') }}">Subject List</a></li>
+             <li><a class="dropdown-item" href="{{ url_for('admin_question_list') }}">Question List</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin_student_list') }}">Student List</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin_feedback') }}">feedback List</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+        <a class="btn btn-outline-success" type="submit" style="background: linear-gradient(135deg,#ffb247,#ffcc33);color: black" href="{{ url_for('index') }}">LogOut</a>
+      </form>
+    </div>
+  </div>
+</nav>
+
+{% block body %}
+
+{% endblock %}
+
+  <footer style="background:#0f2027">
+    <div class="container p-4" style="font-family: Arial,sans-serif" >
+      <div class="row mt-4">
+                  <h3 class="text-uppercase" style="color:navajowhite;font-family: Britannic Bold">Online Quiz System</h3>
+         <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase" style="color:lightsteelblue">About Us</h5>
+
+          <ul class="list-unstyled">
+            <li>
+              <i class="footeer"></i><a style="color:white">Online Quiz System provides timed quizzes,multiple subjects & instant results for better loaning</a>
+            </li>
+
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+
+          <ul class="list-unstyled mb-0">
+            <h5 class="text-uppercase" style="color:lightsteelblue"> Features</h5>
+            <li>
+              <a href="#!" class="text-white"><i class="fas fa-book fa-fw fa-sm me-2"></i>Timed Quiz</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white"><i class="fas fa-book fa-fw fa-sm me-2"></i>Multiple Subjects</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white"><i class="fas fa-user-edit fa-fw fa-sm me-2"></i>Instant Result</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white"><i class="fas fa-user-edit fa-fw fa-sm me-2"></i>Progress Tracking</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase" style="color:lightsteelblue">Resources</h5>
+
+          <ul class="list-unstyled">
+            <li>
+              <a href="#!" class="text-white"><i class="fas fa-shipping-fast fa-fw fa-sm me-2"></i>Tutorials</a>
+            </li>
+
+            <li>
+              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Sample Questions</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white"><i class="far fa-file-alt fa-fw fa-sm me-2"></i>Support</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase" style="color:lightsteelblue">Details</h5>
+
+          <ul class="list-unstyled">
+            <li>
+              <a href="#!" class="text-white">Terms & Conditional</a>
+            </li>
+            <li>
+              <a href="#!" class="text-white">Privacy Police</a>
+            </li>
+            <li>
+              <a href="#contact" class="text-white">Contact</a>
+            </li>
+             <li>
+              <a href="#!" class="text-white">Feedback</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-uppercase" style="color:lightsteelblue">Contact</h5>
+          <ul class="list-unstyled">
+            <li>
+              <a class="text-white"> Email:<a href="" style="color:white ">quizsystem@gmail.com</a>
+
+            </li>
+            <li>
+              <a class="text-white">Phone : 9096967030</a>
+            </li>
+            <li>
+              <a class="text-white">Location : Gadhinglaj</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
+    </div>
+  </footer>
+
+</body>
+</html>

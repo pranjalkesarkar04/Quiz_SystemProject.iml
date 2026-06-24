@@ -1,0 +1,39 @@
+{% extends "admin_header.html" %}
+{% block body %}
+
+<form action="{{ url_for('subject') }}" method="post">
+<div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+    <div class="container A">
+        <div class="subject_title"></div>
+        <h2> 📝 Add Subject</h2>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>Subject Name <span>*</span></label>
+                <br>
+                <input type="text" name="ssubject" onkeypress="javascript:return isString(event)" class="form-control" placeholder="enter subject" required>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>User Status: <span>*</span></label><br>
+                  <input type="radio" name="status" value="active" required style="font-weight:bold"> Active
+                  <input type="radio" name="status" value="inactive" required style="font-weight:bold"> Inactive
+                <br>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-sm-12">
+                <input type="submit" name="ssubmit" value="Submit" class="btn btn form-control"><a href="{{ url_for('question') }}"></a>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+    <div class="col-sm-3"></div>
+</form>
+
+{% endblock %}

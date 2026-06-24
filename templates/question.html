@@ -1,0 +1,84 @@
+{% extends "admin_header.html" %}
+{% block body %}
+<style>
+    span
+    {
+       color:red;
+    }
+</style>
+<form action="{{ url_for('question') }}" method="post">
+<div class="row">
+    <div class="col-sm-3"></div>
+     <div class="col-sm-6">
+         <div class="container A">
+             <h2> 📝 Add Question</h2>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>Subject Name <span>*</span></label>
+           <select name="Subject" class="form-control" required>
+
+<option value="">Select Subject</option>
+
+{% for s in subjects %}
+
+<option value="{{s[0]}}">{{s[0]}}</option>
+
+{% endfor %}
+
+            </select>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>Question Number <span>*</span></label>
+            <br>
+            <input type="number" onkeypress="javascript:return isNumber(event)" placeholder="Question Number" class="form-control" name="snumber" required>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>Question <span>*</span></label>
+            <input type="text"  placeholder="Enter Question" class="form-control" name="squestion" required>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-6">
+            <input type="text" placeholder="Answer A" class="form-control" name="sanswerA">
+        </div>
+        <div class="col-sm-6">
+            <input type="text" placeholder="Answer B" class="form-control" name="sanswerB">
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-6">
+            <input type="text" placeholder="Answer C" class="form-control" name="sanswerC">
+        </div>
+        <div class="col-sm-6">
+            <input type="text" placeholder="Answer D" class="form-control" name="sanswerD">
+        </div>
+    </div>
+             <br>
+             <div class="row">
+                 <div class="col-sm-12">
+                     <label>Correct Answer <span>*</span></label>
+                     <input type="text" placeholder="Correct Answer" class="form-control" name="scorrect" required>
+                 </div>
+             </div>
+             <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <input type="submit" name="ssubmit" value="Submit" class="btn btn form-control">
+        </div>
+    </div>
+</div>
+     </div>
+     <div class="col-sm-3"></div>
+</div>
+</form>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login Page</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+
+</head>
+<body>
+<form action="{{ url_for('admin_login') }}" method="post">
+<div class="row">
+    <div class="col-sm-4"></div>
+        <div class="col-sm-4">
+           <div class="container">
+    <h4>Login to</h4>
+    <h1>Admin Page</h1>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>Email ID : <span>*</span></label>
+            <input type="email" placeholder="Enter Your Email ID " class="form-control" name="aemail" required>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>Password : <span>*</span></label>
+             <input type="password" placeholder="Enter Your Password " class="form-control" name="apassword" required>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12">
+            <input type="submit" value="Login" name="ssubmit" class="btn btn form-control" >
+        </div>
+    </div>
+      <br>
+       <div class="row">
+       <div  class="col-sm-12" >
+           <input type="button" value="Cancel" class="btn btn form-control ">
+       </div>
+       </div>
+       <br>
+       <div class="row">
+          <div  class="col-sm-12" >
+              <center>Don't have an Account?<a href="{{ url_for('admin_registration') }}">Registration </a></center>
+          </div>
+       </div>
+           </div>
+        </div>
+</div>
+</form>
+</body>
+</html>

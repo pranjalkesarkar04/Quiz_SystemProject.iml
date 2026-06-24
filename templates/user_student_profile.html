@@ -1,0 +1,118 @@
+{% extends "user_header_footer.html" %}
+{% block body %}
+    <style>
+        span
+        {
+          color:red;
+        }
+    </style>
+<form action="{{ url_for('user_student_profile') }}" method="post">
+<div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <div class="container A">
+            <div class="row">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-6" >
+                    <h2 >Student Profile</h2>
+                </div>
+                <div class="col-sm-3"></div>
+            </div>
+            <br>
+        <div class="row">
+           <div class="col-sm-12">
+              <label>User Name <span>*</span></label>
+              <input type="text" value="{{ session['user_name'] }}" onkeypress="javascript:return isString(event)" placeholder="User Name" class="form-control" name="suser" required>
+           </div>
+        </div>
+        <br>
+        <div class="row">
+           <div class="col-sm-6">
+               <label>Email ID <span>*</span></label>
+               <input type="email" value="{{ session['user_email'] }}" placeholder="Email ID" class="form-control" name="semail" required>
+           </div>
+           <div class="col-sm-6">
+              <label>Phone Number<span>*</span></label>
+              <input type="number" value="{{ session['user_contact'] }}" placeholder="Phone Number" onkeypress="javascript:return isNumber(event)" class="form-control" name="snumber" required>
+           </div>
+        </div>
+        <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>Mother's Name</label>
+                    <input type="text" value="{{ session['user_mother'] }}" placeholder="Mother Name" onkeypress="javascript:return isString(event)" class="form-control" name="emother" required>
+                </div>
+            </div>
+            <br>
+        <div class="row">
+            <div class="col-sm-12">
+               <label>Address</label>
+               <textarea placeholder="Enter Address" onkeypress="javascript:return isAlphanumric(event)" class="form-control" name="saddress">{{ session['address'] }}</textarea>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-sm-6">
+               <label>DOB <span>*</span></label>
+               <input type="date" value="{{ session['DOB'] }}" name="dob" class="form-control" required>
+           </div>
+
+           <div class="col-sm-6">
+
+              <label>Gender<span>*</span></label>
+              <br>
+               <input list="Gender" value="{{ session['gender'] }}" name="gender" class="form-control" value="Male" required>
+               <datalist id="Gender">
+                   <option>Select Gender</option>
+                   <option>Male</option>
+                   <option>Female</option>
+                   <option>Other</option>
+               </datalist>
+           </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-sm-6">
+                <label>PRN No<span>*</span></label>
+                <input type="number" value="{{ session['prn'] }}" placeholder="PRN Number" onkeypress="javascript:return isNumber(event)" name="eprn" class="form-control" required>
+            </div>
+            <div class="col-sm-6">
+                <label>Seat No<span>*</span></label>
+                <input type="number" value="{{ session['seat'] }}" placeholder="Seat Number" onkeypress="javascript:return isNumber(event)" name="eseat" class="form-control" required>
+            </div>
+        </div>
+            <br>
+        <div class="row">
+            <div class="col-sm-12">
+                <label>Department <span>*</span></label>
+                <br>
+                <input type="Department" value="{{ session['department'] }}" name="sdepartment" placeholder="Enter Department" class="form-control" required>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+           <div class="col-sm-6">
+              <label>Classes</label>
+              <br>
+              <input type="text" value="{{ session['class'] }}" name="sclass" placeholder="Select Or Type Class" class="form-control">
+              <br>
+           </div>
+             <div class="col-sm-6">
+
+              <label>Password <span>*</span></label>
+              <input type="password" value="{{ session['password'] }}" placeholder="Password" class="form-control" name="spassword" required>
+           </div>
+
+        </div>
+        <br>
+        <div class="row">
+           <div class="col-sm-12">
+              <input type="submit" name="ssubmit" value="Submit" class="btn btn form-control">
+           </div>
+        </div>
+    </div>
+</div>
+    <div class="col-sm-3"></div>
+</div>
+</form>
+{% endblock %}

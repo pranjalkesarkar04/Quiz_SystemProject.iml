@@ -1,0 +1,38 @@
+        body
+        {
+            background-image: url('../static/back img.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        .container
+        {
+            background-color: white;
+            border:none;
+            margin: 40px;
+            padding: 40px;
+            border-radius: 30px;
+
+        }
+        h4
+        {
+            color: black;
+            text-align: center;
+            font-size: 30px;
+            font-family: Segoe UI Black;
+
+        }
+        h1
+        {
+            color: black;
+            text-align: center;
+            font-size: 30px;
+            font-family: Segoe UI Black;
+        }
+        input[type=submit],[type=button]
+        {
+            background-color: skyblue;
+        }
+        label
+        {
+            font-family: "Arial Black";
+        }

@@ -1,0 +1,51 @@
+h3
+        {
+            font-family: "Bodoni MT Black";
+            font-size: 35px;
+            text-align: center;
+            color: #06357a;
+        }
+
+        body
+        {
+            background:linear-gradient(135deg,#6f8f66,#7f9f74,#5f7f56);
+        }
+        .container
+        {
+            margin-top: 10px;
+            margin-bottom:30px ;
+        }
+        .A
+        {
+            background-color: white;
+            padding: 20px;
+            border-top-left-radius: 30px;
+            border-bottom-left-radius: 30px;
+        }
+
+
+        .B
+        {
+            background-image: url('../static/com.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            padding: 20px;
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            height:990px;
+        }
+        label
+        {
+            color: black;
+        }
+        input[type=text],[type=email],[type=password],[type=number],[type=Department],[type=class],[type=date]
+        {
+
+            background-color: transparent;
+        }
+        input[type=submit]
+        {
+            background-color: #06357a;
+            color: white;
+        }

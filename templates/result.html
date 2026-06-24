@@ -1,0 +1,200 @@
+{% extends "user_header_footer.html" %}
+{% block body %}
+
+<style>
+
+body
+{
+   background:#f2f2f2;
+}
+
+.marksheet
+{
+  background:white;
+  padding:40px;
+  border:2px solid #000;
+  box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.title
+{
+  font-weight:bold;
+}
+
+table
+{
+  background:white;
+}
+
+th,td
+{
+   text-align:center;
+}
+
+@media print
+{
+    body
+   {
+      background:white;
+   }
+
+button
+{
+  display:none;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 10mm; /* Adjust margins as needed */
+    }
+
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container, table {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        table-layout: fixed; /* Helps wrap long text in columns */
+    }
+
+    /* Hide elements that shouldn't print (buttons, etc.) */
+    .no-print {
+        display: none;
+    }
+}
+
+</style>
+
+<div class="container mt-5">
+
+<div class="marksheet">
+
+<center>
+
+<h3 class="title">SHIVAJI UNIVERSITY, KOLHAPUR</h3>
+
+<img src="{{url_for('static',filename='shivaji.png')}}" height="80">
+
+<p><b>Statement of Marks for Online Quiz System Examination : 2026</b></p>
+
+</center>
+
+<hr>
+
+<div class="row">
+
+<div class="col-sm-6">
+
+<p><b>Name :</b> {{student[0]}}</p>
+<p><b>Seat No :</b> {{student[1]}}</p>
+<p><b>PRN No :</b> {{student[2]}}</p>
+
+</div>
+
+<div class="col-sm-6 text-end">
+
+<p><b>Exam Center :</b> Gadhinglaj</p>
+<p><b>College :</b> Shivraj College Gadhinglaj</p>
+<p><b>Date :</b> {{current_date}}</p>
+<p><b>Time :</b> {{current_time}}</p>
+
+</div>
+
+</div>
+
+<br>
+
+<table class="table table-bordered" style="width:100%">
+
+<thead class="table-light">
+
+<tr>
+<th>Sr.No</th>
+<th>Subject Name</th>
+<th>Total Questions</th>
+<th>Correct Answer</th>
+<th>Total Marks</th>
+<th>Obtained Marks</th>
+<th>Percentage</th>
+<th>Result</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for s in subjects %}
+
+<tr>
+
+<td>{{loop.index}}</td>
+
+<td>{{s[0]}}</td>
+
+<td>{{s[2]}}</td>
+
+<td>{{s[1]}}</td>
+
+<td>{{s[2]}}</td>
+
+<td>{{s[1]}}</td>
+
+<td>{{ ((s[1]/s[2])*100) | round(2) }} %</td>
+
+<td>
+{% if (s[1]/s[2])*100 >= 40 %}
+Pass
+{% else %}
+Fail
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<hr>
+
+<div class="row">
+
+<div class="col-sm-6">
+
+<p><b>Total Marks :</b> {{total_marks}} / {{total_questions}}</p>
+
+</div>
+
+<div class="col-sm-6 text-end">
+
+<p><b>Percentage :</b> {{percentage}} %</p>
+<p><b>Result :</b> {{result}}</p>
+<p><b>Grade :</b> {{grade}}</p>
+
+</div>
+
+</div>
+
+<br>
+
+<center>
+
+<button onclick="window.print()" class="btn btn-primary">
+Print Result
+</button>
+
+</center>
+
+</div>
+
+</div>
+
+<!--{% endblock %}-->

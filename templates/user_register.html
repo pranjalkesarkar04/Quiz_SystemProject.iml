@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>user register page</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='user_register.css')}}">
+    <script src="{{ url_for('static',filename='validation.js') }}"></script>
+    <style>
+        span
+        {
+           color:red;
+        }
+    </style>
+</head>
+<body>
+<form action="{{ url_for('user_register') }}" method="post">
+<div class="row">
+    <div class="col-sm-2"></div>
+    <div class="col-sm-8">
+`       <div class="container">
+<div class="row">
+                <div class="col-sm-6 A">
+                    <h3> Register </h3>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>User Name <span>*</span></label>
+                            <input type="text" placeholder="User Name" onkeypress="javascript:return isString(event)" class="form-control" name="euser" required>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>Email ID <span>*</span></label>
+                            <input type="email" placeholder="Email ID" class="form-control" name="eemail" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>Phone Number <span>*</span></label>
+                            <input type="text" maxlength="10" minlength="10" placeholder="Phone Number" onkeypress="javascript:return isNumber(event)" class="form-control" name="enumber" required>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>Mother's Name</label>
+                            <input type="text" placeholder="Mother Name" onkeypress="javascript:return isString(event)" class="form-control" name="emother" required>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>Address</label>
+                            <textarea placeholder="Address" class="form-control" name="eaddress" style="background-color: transparent;"></textarea>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>Password <span>*</span></label>
+                            <input type="password" placeholder="Password" class="form-control" name="epassword" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>Gender <span>*</span></label>
+                            <br>
+                            <input list="Gender" name="gender" class="form-control" value="Male" required>
+                               <datalist id="Gender">
+                                   <option>Select Gender</option>
+                                   <option>Male</option>
+                                   <option>Female</option>
+                                   <option>Other</option>
+
+                               </datalist>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <label>PRN No<span>*</span></label>
+                            <input type="text" maxlength="10" minlength="10" placeholder="PRN Number" onkeypress="javascript:return isNumber(event)" name="eprn" class="form-control" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>Seat No<span>*</span></label>
+                            <input type="number" placeholder="Seat Number" onkeypress="javascript:return isNumber(event)" name="eseat" class="form-control" required>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>Department <span>*</span></label>
+                            <br>
+                            <input list="Department" name="Department" placeholder="Select Or Type Department" class="form-control" required>
+                            <datalist id="Department" >
+                                <option>B.C.A</option>
+                                <option>B.B.A</option>
+                                <option>B.Sc.(BCS Entire)</option>
+                                <option>B.Sc.(Food Science)</option>
+                                <option>B.Sc.(Animation)</option>
+                                <option>B.Sc.(Physics,Chemistry,Computer,Botany,Mathematics,Statistics,Zoolopy,Micro Biology</option>
+                                <option>B.Com.(IT)</option>
+                                <option>B.Com</option>
+                                <option>B.Com(Medium-Marathi,English</option>
+                                <option>B.A</option>
+                                <option>M.A</option>
+                                <option>M.Sc(Computer Science)</option>
+                                <option>M.Sc(Micro Biology)</option>
+                                <option>M.Sc(Organic Chemistry)</option>
+                                <option>D.Pharm</option>
+                                <option>B.Pharm</option>
+                                <option>11th & 12th(Arts,Commerce,Science)</option>
+                                <option>B.Sc.Medicinal Chemistry</option>
+                                <option>B.Sc.Pharmacology</option>
+                                <option>PGDCA Post Graduate Diploma in Computer Sciencce </option>
+                                <option>Other</option>
+                            </datalist>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>Classes <span>*</span></label>
+                            <br>
+                            <input type="class" name="Class" placeholder="Select Or Type Class" class="form-control" required>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label>Date OF Birth<span>*</span></label>
+                            <input type="date" name="dob" class="form-control">
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <input type="submit" name="ssubmit" value="Register" href="{{ url_for('user_login') }}" class="btn btn form-control" ></a>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div  class="col-sm-12" >
+                           <center> Have an Account?<a href="{{ url_for('user_login') }}">  Login </a></center>
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-sm-6 B"></div>
+            </div>
+        </div>
+       </div>
+    </div>
+    <div class="col-sm-2"></div>
+</div>
+</form>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% extends "admin_header.html" %}
+{% block body %}
+
+<div class="container mt-5 E">
+
+<h3 class="text-center">All Students Result</h3>
+
+<!-- Live Search -->
+<div class="row mb-4">
+
+<div class="col-md-4">
+<input type="text" id="searchInput" class="form-control" placeholder="Search by Name / PRN / Seat No">
+</div>
+
+</div>
+
+<table class="table table-bordered table-striped" id="resultTable">
+
+<thead class="table-dark">
+
+<tr>
+<th>Sr.No</th>
+<th>Name</th>
+<th>Seat No</th>
+<th>PRN</th>
+<th>Subject</th>
+<th>Marks</th>
+<th>Total</th>
+<th>Percentage</th>
+<th>Result</th>
+<th>Date</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for r in results %}
+
+<tr>
+
+<td>{{loop.index}}</td>
+
+<td>{{r[0]}}</td>
+<td>{{r[1]}}</td>
+<td>{{r[2]}}</td>
+<td>{{r[3]}}</td>
+<td>{{r[4]}}</td>
+<td>{{r[5]}}</td>
+
+<td>{{ ((r[4]/r[5])*100) | round(2) }} %</td>
+
+<td>
+{% if (r[4]/r[5])*100 >= 40 %}
+<span class="badge bg-success">Pass</span>
+{% else %}
+<span class="badge bg-danger">Fail</span>
+{% endif %}
+</td>
+
+<td>{{r[6]}}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- Live Search Script -->
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function() {
+
+let input = this.value.toLowerCase();
+let rows = document.querySelectorAll("#resultTable tbody tr");
+
+rows.forEach(function(row){
+
+let name = row.cells[1].innerText.toLowerCase();
+let seat = row.cells[2].innerText.toLowerCase();
+let prn  = row.cells[3].innerText.toLowerCase();
+
+if(name.includes(input) || seat.includes(input) || prn.includes(input))
+{
+row.style.display = "";
+}
+else
+{
+row.style.display = "none";
+}
+
+});
+
+});
+
+</script>
+
+{% endblock %}

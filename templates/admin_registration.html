@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>admin registration page</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='admin_register.css')}}">
+    <script src="{{ url_for('static',filename='validation.js') }}"></script>
+    <style>
+        span
+        {
+           color:red;
+        }
+    </style>
+</head>
+<body>
+<form action="{{ url_for('admin_registration') }}" method="post">
+<div class="row">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-5">
+        <div class="container">
+            <h1>Admin Registration </h1>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>Admin Name <span>*</span></label>
+                  <input type="text" placeholder="Admin Name" onkeypress="javascript:return isString(event)" class="form-control" name="sname" required>
+                </div>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>Email ID <span>*</span></label>
+                    <input type="email" placeholder="Enter Email ID" class="form-control" name="semail" required>
+                </div>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>Phone Number <span>*</span></label>
+                    <input type="text" maxlength="10" minlength="10" placeholder="Enter Phone Number" onkeypress="javascript:return isNumber(event)" class="form-control" required name="snumber">
+                </div>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>Address <span>*</span></label>
+                    <textarea placeholder="Enter Address" class="form-control" name="saddress" required style="font-family: Arial Rounded MT Bold;color: black"></textarea>
+                </div>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label>password <span>*</span></label>
+                    <input type="password" placeholder="Enter Password" class="form-control" name="spassword" required>
+                </div>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <input type="submit" value="Register" name="ssubmit" class="btn btn form-control" >
+            </div>
+        </div>
+            <br>
+            <div class="row">
+                <div class="col-sm-12">
+                    <input type="reset" value="Cancel" class="btn btn form-control" >
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div  class="col-sm-12" >
+                <center>Have an Account?<a href="{{ url_for('admin_login') }}">   Login </a></center>
+            </div>
+       </div>
+    </div>
+</div>
+    <div class="col-sm-3"></div>
+</div>
+</form>
+</body>
+</html>

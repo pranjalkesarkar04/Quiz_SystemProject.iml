@@ -1,0 +1,45 @@
+.container
+        {
+            background-color: #4d5154;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow:0 12px 30px rgba(0,0,0,0.18);
+            padding: 20px;
+            margin: 40px;
+            color:white;
+        }
+        body
+        {
+              background-color: tan;
+            /*background:linear-gradient(135deg,#d4fc79,#96e6a1);*/
+            padding-bottom: 250px;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        h1
+        {
+            font-family: "Abadi";
+            text-align: center;
+            color:white;
+            color:#1bb5e20;
+            font-weight:bold;
+        }
+        input[type=text],[type=email],[type=password],[type=number]
+        {
+            font-family: Arial Rounded MT Bold;
+            color: black;
+        }
+        input[type=submit]
+        {
+            background-color:#2e7d32;
+            font-family: Arial Rounded MT Bold;
+            color: white;
+            border:solid 2px white;
+        }
+        input[type=reset]
+        {
+            background:#d32f2f;
+            font-family: Arial Rounded MT Bold;
+            color: white;
+            border:solid 2px white;
+        }

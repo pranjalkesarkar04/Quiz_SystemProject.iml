@@ -1,0 +1,48 @@
+{% extends "admin_header.html" %}
+{% block body %}
+
+<div class="container A">
+  <h2>Question List</h2>
+    <table class="table">
+  <thead class="table" style="background-color: #3b2f1c">
+    <tr>
+      <th scope="col">Sr.No</th>
+      <th scope="col">Subject Name</th>
+      <th scope="col">Question No</th>
+      <th scope="col">Question </th>
+      <th scope="col">Option A</th>
+      <th scope="col">Option B</th>
+      <th scope="col">Option C</th>
+      <th scope="col">Option D</th>
+      <th scope="col">Correct Answer</th>
+      <th scope="col">Update</th>
+      <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in value %}
+    <tr>
+        <form action="{{ url_for('update_question_list') }}" method="post">
+      <th scope="row" style="color:black">{{ row[0] }}</th>
+        <input type="hidden" name="id" value="{{ row[0] }}">
+      <td><input type="text" name="ssubject" value="{{ row[1] }}" class="form-control"></td>
+      <td><input type="text" name="question_no" value="{{ row[2] }}" class="form-control"></td>
+      <td><input type="text" name="question" value="{{ row[3] }}" class="form-control"></td>
+      <td><input type="text" name="option_A" value="{{ row[4] }}" class="form-control"></td>
+      <td><input type="text" name="option_B" value="{{ row[5] }}" class="form-control"></td>
+      <td><input type="text" name="option_C" value="{{ row[6] }}" class="form-control"></td>
+      <td><input type="text" name="option_D" value="{{ row[7] }}" class="form-control"></td>
+      <td><input type="text" name="scorrect" value="{{ row[8] }}" class="form-control"></td>
+       <td><input type="submit" name="" value="Update" class="btn btn form-control"></td>
+        </form>
+        <form action="{{ url_for('delete_question') }}" method="post">
+         <input type="hidden" name="id" value="{{ row[0] }}">
+       <td><input type="submit" name="" value="Delete" class="btn btn form-control"></td>
+         </form>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% endblock %}
